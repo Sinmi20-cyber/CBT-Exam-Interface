@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="homepage.css">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <header>
+        <div class="leftSide" style="display: flex; gap: 60px;">
+            <!-- <img height="45px" width="45px" style="border-radius: 20px; margin-left: 20px;" src="download.jpg" alt=""> -->
+            <h1 style="color: #1B4332; font-size: 40px;">Quiz.Net</h1>
+            <h1 style="color: #1B4332; font-size: 40px;">Computer Based Testing(CBT)</h1>
+        </div>
+        <button onclick="logOut()" id="logOutButton">Log out</button>
+    </header>
+    <section id="Section2">
+
+    </section>
+    <button id="startButton" onclick="startExam()">START</button>
+</body>
+
+</html>
+<script>
+    let usersDatabase = JSON.parse(localStorage.getItem('arrayofRegisteredUsers'))
+    let currentUserIndex = JSON.parse(localStorage.getItem('currentUserIndex'))//0
+    let currentUser = usersDatabase[currentUserIndex]//usersDatabase[0] : {
+
+
+    let mainSection = document.getElementById('Section2')
+    mainSection.innerHTML = `<div class="studentDetails">
+            <img src="" alt="">
+            <h5 style="text-decoration: underline;">Student Details</h5>
+            <p>Name: ${currentUser.userName} </p>
+            <p>Department: ${currentUser.department} </p>
+            <p>Level of Study: ${currentUser.level} </p>
+            <p>Matric No: ${currentUser.userId}</p>
+        </div>
+        <div class="examDetails">
+            <h5 style="text-decoration: underline;">Exam Info</h5>
+            <p>Course Code: GNK 518</p>
+            <p>Course Title: General Knowledge</p>
+            <p>Time Duration: <span style="color: red;">5 mins</span></p>
+        </div>
+           `
+
+    function logOut() {
+        let confirmLogOut = confirm('Are you sure you want to log out?')
+        if (confirmLogOut) {
+            localStorage.removeItem(currentUserIndex)
+            window.location.href = 'login.html'
+        }
+    }
+
+    function startExam() {
+        window.location.href = 'exampagedemo.html'
+    }
+
+</script>

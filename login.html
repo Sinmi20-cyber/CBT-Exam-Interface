@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+
+<body>
+    <h1>General Knowledge CBT Exam</h1><br>
+    <main>
+        <label for="userId" style="margin-right: 240px; font-weight: 600;">User Id:</label>
+        <input type="text" id="userId" placeholder="UserId"><br><br>
+        <label for="userPassword" style="margin-right: 240px; font-weight: 600;">Password:</label>
+        <input type="password" name="" id="userPassword" placeholder="UserPassword"><br><br>
+        <button onclick="logIn()" id="logIn">Log In</button>
+    </main>
+    <a href="" style="color: red; margin-top: 20px;">Powered by Quiz.Net</a>
+</body>
+
+</html>
+<script>
+    let generalPassword = 'analysis1'
+    let arrayofRegisteredUsers = [
+        {
+            userName: 'Mmesoma Azubuike',
+            department: 'Computer Science',
+            userId: 2168,
+            level: 300
+        },
+        {
+            userName: 'Felix Adejunmo',
+            department: 'Mathematics',
+            userId: 5643,
+            level: 200
+        },
+        {
+            userName: 'Stephen King',
+            department: 'Statistics',
+            userId: 7549,
+            level: 200
+        },
+        {
+            userName: 'Chukwuemeka Chinonso',
+            department: 'Education and Statistics',
+            userId: 8123,
+            level: 300
+        },
+        {
+            userName: 'Mary Cynthia',
+            department: 'Education and Mathematics',
+            userId: 4456,
+            level: 200
+        },
+        {
+            userName: 'Guy Hawkes',
+            department: 'Computer Science',
+            userId: 4156,
+            level: 200
+        }
+    ]
+    localStorage.setItem('arrayofRegisteredUsers', JSON.stringify(arrayofRegisteredUsers))
+
+    //retrieving DOM elements
+    let studentUserId = document.getElementById('userId')
+
+    let userPassword = document.getElementById('userPassword')
+
+
+    function logIn() {
+        let studentUserIdValue = Number(studentUserId.value)
+
+        if (studentUserId.value.trim() === '' || userPassword.value.trim() === '') {
+            alert('All fields are manadatory!')
+        }
+        else if (studentUserId.value.length !== 4 || isNaN(studentUserId.value)) {
+            alert('Please enter in a correct userId.')
+        }
+        else if (!arrayofRegisteredUsers.find(({ userId }) => userId === +studentUserId.value)) {
+            alert('UserId not identified. You are not qualified to sit this exam!')
+        }
+        else if (generalPassword !== userPassword.value) {
+            alert('You have entered in the wrong password. Please try again')
+        }
+        else {
+            let foundUserIndex = arrayofRegisteredUsers.findIndex(({ userId }) => userId === Number(studentUserId.value))
+            localStorage.setItem('currentUserIndex', JSON.stringify(foundUserIndex))
+
+            window.location.href = 'homepage.html'
+            alert('Login successful!')
+        }
+    }
+</script>

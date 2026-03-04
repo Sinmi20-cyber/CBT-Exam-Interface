@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Transcript</title>
+    <link rel="stylesheet" href="printpdf.css">
+</head>
+
+<body>
+    <div class="transcript-container">
+        <section>
+            <h1 style="color: #1B4332;">Quiz.Net Certification</h1>
+            <p><b>Student Name:</b> <span id="studentName"></span></p>
+            <p><b>Student ID: </b><span id="studentID"></span></p>
+        </section>
+
+        <section>
+            <p><b>Final Score:</b> <span id="scoreText"></span> / <span id="totalText"></span></p>
+        </section>
+
+        <section id="questionSummary">
+            <h3>Detailed Summary</h3>
+            <div id="questionDiv">
+
+            </div>
+        </section>
+
+        <button class="no-print" onclick="window.print()" style="margin-top: 20px;">Print to PDF</button>
+    </div>
+
+    <script>
+        let usersDatabase = JSON.parse(localStorage.getItem('arrayofRegisteredUsers'));
+        let currentUserIndex = JSON.parse(localStorage.getItem('currentUserIndex'));
+        let currentUser = usersDatabase[currentUserIndex];
+
+        let finalScore = JSON.parse(localStorage.getItem('finalScore'));
+        let totalQuestions = JSON.parse(localStorage.getItem('Total Questions'));
+        let usersAnswers = JSON.parse(localStorage.getItem('usersAnswers'));
+
+        //  Retrieving DOM Elements
+        let studentNameDisplay = document.getElementById('studentName');
+        let studentIDDisplay = document.getElementById('studentID');
+        let scoreDisplay = document.getElementById('scoreText');
+        let totalDisplay = document.getElementById('totalText');
+        let summaryContainer = document.getElementById('questionSummary');
+
+        studentNameDisplay.innerHTML = currentUser.userName;
+        studentIDDisplay.innerHTML = currentUser.userId;
+        scoreDisplay.innerHTML = finalScore;
+        totalDisplay.innerHTML = totalQuestions;
+
+        let resultsBox = document.getElementById('questionDiv');
+
+
+      
+
+         usersAnswers.forEach((item) => {
+            let hasAnswered = item.selectedValue && item.selectedValue !== "";
+            let isCorrect = hasAnswered && item.selectedValue === item.answer;
+
+            resultsBox.innerHTML += `
+        <div style="margin-bottom: 15px; border-bottom: 1px solid #ddd; padding-bottom: 10px;">
+            <p><b>Question ${item.questionNumber}:</b> 
+                <span style="color: ${isCorrect ? 'green' : 'red'}; font-weight: bold;">
+                    ${isCorrect ? 'Correct ✓' : 'Incorrect ✗'}
+                </span>
+            </p>
+            <p>Your Answer: ${item.selectedValue}</p>
+            ${!isCorrect ? `<p style="color: #555;">Correct Answer: <i>${item.answer}</i></p>` : ''}
+        </div>
+    `;
+        });
+    </script>
+</body>
+
+</html>

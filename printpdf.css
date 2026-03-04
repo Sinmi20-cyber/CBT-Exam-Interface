@@ -1,0 +1,5 @@
+        .transcript-container { padding: 40px; max-width: 800px; margin: auto; border: 1px solid #ccc; }
+        .correct { color: green; font-weight: bold; }
+        .wrong { color: red; font-weight: bold; }
+        .question-item { border-bottom: 1px solid #eee; padding: 10px 0; }
+        @media print { .no-print { display: none; } }   
